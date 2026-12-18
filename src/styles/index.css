@@ -112,3 +112,29 @@ button {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
+
+/* Phones (audit 18.12.2026): the header, the services carousel and the back-to-top button were made for a wide screen;
+   their styles sit inline in the components, so these rules use !important on narrow screens only. */
+.lang-select {
+  background: transparent;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: 6px;
+  padding: 0.35rem 0.4rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.lang-select option { color: #1b1b1b; }
+@media (max-width: 440px) {
+  .book-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 760px) {
+  .svc-slider { height: auto !important; }
+  .svc-content { flex-direction: column !important; height: auto !important; }
+  .svc-img { flex: none !important; height: 220px !important; }
+  .svc-details { padding: 1.5rem 1.25rem 2.5rem !important; }
+  .svc-title { font-size: clamp(1.6rem, 7.5vw, 3rem) !important; overflow-wrap: anywhere; }
+  .svc-desc { font-size: 1rem !important; }
+  .to-top { width: 44px !important; height: 44px !important; right: 12px !important; bottom: 12px !important; opacity: 0.85; }
+}
