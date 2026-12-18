@@ -336,7 +336,7 @@ const MainPage = () => {
                             <AnimatedText text={t('Harmonizing Mind, Body, and Soul')} />
                         </h2>
 
-                        <div style={{
+                        <div className="quick-links" style={{
                             display: 'grid',
                             gridTemplateColumns: 'repeat(3, 1fr)',
                             gap: '1rem',
@@ -357,6 +357,7 @@ const MainPage = () => {
                                     transition={{ delay: item.delay }}
                                     whileHover={{ scale: 1.05, background: 'var(--color-accent)', color: 'var(--color-bg-primary)' }}
                                     onClick={() => scrollToSection(item.key)}
+                                    className="quick-link"
                                     style={{
                                         gridColumn: i === 3 ? 'span 1.5' : i === 4 ? 'span 1.5' : 'auto',
                                         padding: '1.5rem',
@@ -467,7 +468,7 @@ const MainPage = () => {
                         }}
                     >
                         <h2 style={{ fontSize: '2.5rem', marginBottom: '1.5rem', color: 'var(--color-nature-green)' }}>
-                            Fohow Bioenergy Therapy
+                            {t({ en: 'Fohow Bioenergy Therapy', es: 'Terapia de bioenergía Fohow', ru: 'Биоэнергетическая терапия Fohow', ua: 'Біоенергетична терапія Fohow', ca: 'Teràpia de bioenergia Fohow', va: 'Teràpia de bioenergia Fohow' })}
                         </h2>
                         <p style={{
                             fontSize: '1.2rem',
