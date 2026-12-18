@@ -160,7 +160,7 @@ const FohowPage = () => {
                             borderRadius: '24px',
                             overflow: 'hidden',
                             height: '400px',
-                            background: 'url(https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=800) center/cover',
+                            background: `url(${import.meta.env.BASE_URL}img/photo-1544161515-4ab6ce6db874.jpg) center/cover`,
                             border: '1px solid var(--color-accent)',
                             boxShadow: '0 20px 40px rgba(0,0,0,0.3)'
                         }}
