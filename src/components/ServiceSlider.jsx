@@ -1,7 +1,20 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Clock, Euro } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Clock } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+
+// The data keeps a list of {duration, price} (src/data/services.js); the card shows the range of durations and the lowest
+// price ("desde 46 €"), never "--€". A service without prices shows no price at all.
+const durationText = (s) => {
+    const d = (s.prices || []).map((p) => p.duration).filter(Boolean);
+    if (!d.length) return s.duration || '';
+    return d.length > 1 ? `${Math.min(...d)}–${Math.max(...d)} min` : `${d[0]} min`;
+};
+const priceText = (s, t) => {
+    const p = (s.prices || []).map((x) => x.price).filter((x) => typeof x === 'number' && x > 0);
+    if (!p.length) return s.price ? `${s.price} €` : '';
+    return p.length > 1 ? `${t('from')} ${Math.min(...p)} €` : `${p[0]} €`;
+};
 
 const ServiceSlider = ({ services, onSelect }) => {
     const { t } = useLanguage();
@@ -18,7 +31,7 @@ const ServiceSlider = ({ services, onSelect }) => {
     const currentService = services[currentIndex];
 
     return (
-        <div style={sliderContainer}>
+        <div className="svc-slider" style={sliderContainer}>
             <AnimatePresence mode="wait">
                 <motion.div
                     key={currentIndex}
@@ -26,18 +39,18 @@ const ServiceSlider = ({ services, onSelect }) => {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -50 }}
                     transition={{ duration: 0.5 }}
-                    style={sliderContent}
+                    className="svc-content" style={sliderContent}
                 >
-                    <div style={imageWrapper}>
+                    <div className="svc-img" style={imageWrapper}>
                         <img
-                            src={currentService.image || `https://images.unsplash.com/photo-1544161515-4ae6ce6dbec6?auto=format&fit=crop&q=80&w=1200`}
+                            src={currentService.image || `${import.meta.env.BASE_URL}img/photo-1544161515-4ab6ce6db874.jpg`}
                             alt={t(currentService.name)}
                             style={serviceImage}
                         />
                         <div style={imageOverlay} />
                     </div>
 
-                    <div style={detailsWrapper}>
+                    <div className="svc-details" style={detailsWrapper}>
                         <motion.div
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -46,17 +59,16 @@ const ServiceSlider = ({ services, onSelect }) => {
                         >
                             {t('Exclusive Treatment')}
                         </motion.div>
-                        <h3 style={serviceTitle}>{t(currentService.name)}</h3>
-                        <p style={serviceDescription}>{t(currentService.description)}</p>
+                        <h3 className="svc-title" style={serviceTitle}>{t(currentService.name)}</h3>
+                        <p className="svc-desc" style={serviceDescription}>{t(currentService.description)}</p>
 
                         <div style={infoGrid}>
                             <div style={infoItem}>
                                 <Clock size={20} color="var(--color-accent)" />
-                                <span>{currentService.duration || '60m'}</span>
+                                <span>{durationText(currentService)}</span>
                             </div>
                             <div style={infoItem}>
-                                <Euro size={20} color="var(--color-accent)" />
-                                <span>{currentService.price || '--'}€</span>
+                                <span>{priceText(currentService, t)}</span>
                             </div>
                         </div>
 

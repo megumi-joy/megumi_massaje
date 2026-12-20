@@ -21,9 +21,26 @@ export const LanguageProvider = ({ children }) => {
                 ca: 'Cuidant la teva ment, cos i ànima.',
                 va: 'Cuidant la teva ment, cos i ànima.'
             },
+            'Exclusive Treatment': {
+                en: 'Exclusive Treatment',
+                es: 'Tratamiento exclusivo',
+                ru: 'Эксклюзивная процедура',
+                ua: 'Ексклюзивна процедура',
+                ca: 'Tractament exclusiu',
+                va: 'Tractament exclusiu'
+            },
+            'Book Treatment': {
+                en: 'Book Treatment',
+                es: 'Reservar',
+                ru: 'Записаться',
+                ua: 'Записатися',
+                ca: 'Reservar',
+                va: 'Reservar'
+            },
+            'from': { en: 'from', es: 'desde', ru: 'от', ua: 'від', ca: 'des de', va: 'des de' },
             'Who We Are': {
                 en: 'Who We Are',
-                es: 'Quien somos',
+                es: 'Quiénes somos',
                 ru: 'О нас',
                 ua: 'Про нас',
                 ca: 'Qui som',

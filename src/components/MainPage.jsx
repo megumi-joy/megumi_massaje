@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { SERVICES } from '../data/services';
+import { LANGUAGES } from '../data/languages';
 import ServiceSlider from './ServiceSlider';
 import BookingModal from './BookingModal';
 import { Calendar, Phone, MapPin, Info, CheckCircle, Smartphone } from 'lucide-react';
@@ -12,36 +13,21 @@ import { Calendar, Phone, MapPin, Info, CheckCircle, Smartphone } from 'lucide-r
 // Actually, EventModal isn't imported here yet, it's inline or missing. 
 // Let's assume UserDashboard might be heavy.
 
+// The languages of the site, the same list as the landing (src/data/languages.js: Russian is hidden there), as one small
+// select so the header fits a phone: four buttons plus the booking button were wider than a 390 px screen.
 const LanguageSelector = () => {
     const { language, setLanguage } = useLanguage();
-    const langs = [
-        { code: 'en', label: 'EN' },
-        { code: 'es', label: 'ES' },
-        { code: 'ru', label: 'RU' }
-    ];
-
     return (
-        <div style={{ display: 'flex', gap: '0.5rem', marginRight: '1rem' }}>
-            {langs.map(lang => (
-                <button
-                    key={lang.code}
-                    onClick={() => setLanguage(lang.code)}
-                    style={{
-                        background: 'transparent',
-                        border: language === lang.code ? '1px solid var(--color-accent)' : '1px solid rgba(255,255,255,0.1)',
-                        color: language === lang.code ? 'var(--color-accent)' : 'rgba(255,255,255,0.5)',
-                        padding: '0.3rem 0.6rem',
-                        borderRadius: '4px',
-                        fontSize: '0.75rem',
-                        cursor: 'pointer',
-                        fontWeight: language === lang.code ? 'bold' : 'normal',
-                        transition: 'all 0.2s'
-                    }}
-                >
-                    {lang.label}
-                </button>
+        <select
+            aria-label="Language"
+            value={language}
+            onChange={(e) => setLanguage(e.target.value)}
+            className="lang-select"
+        >
+            {LANGUAGES.filter((lang) => !lang.hidden || lang.code === language).map((lang) => (
+                <option key={lang.code} value={lang.code}>{lang.code.toUpperCase()}</option>
             ))}
-        </div>
+        </select>
     );
 };
 
@@ -123,18 +109,18 @@ const MainPage = () => {
 
     const locations = {
         Sitges: {
-            address: 'Sitges Center - Carrer de Sant Gaudenci (---)',
-            phone: '---',
+            address: 'Sitges Center - Carrer de Sant Gaudenci',
+            phone: '',  // the number to come from the owner (audit 18.12.2026); an empty phone is not shown
             map: ''
         },
         Murcia: {
-            address: 'Murcia Center - Calle Mayor (---)',
-            phone: '---',
+            address: 'Murcia Center - Calle Mayor',
+            phone: '',
             map: ''
         },
         Online: {
             address: 'Online Session (Zoom/WhatsApp)',
-            phone: '---',
+            phone: '',
             map: ''
         }
     };
@@ -161,8 +147,9 @@ const MainPage = () => {
 
     return (
         <div className="main-page">
-            <header style={{
-                padding: '2rem',
+            <header className="site-header" style={{
+                padding: '0.9rem clamp(0.8rem, 4vw, 2rem)',
+                gap: '0.6rem',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
@@ -175,11 +162,11 @@ const MainPage = () => {
             }}>
                 <h2
                     onClick={scrollToMain}
-                    style={{ margin: 0, fontSize: '1.5rem', cursor: 'pointer' }}
+                    style={{ margin: 0, fontSize: 'clamp(1.1rem, 4.6vw, 1.5rem)', cursor: 'pointer', whiteSpace: 'nowrap' }}
                 >
                     Megumi Massaje
                 </h2>
-                <div style={{ display: 'flex', gap: '1rem' }}>
+                <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center' }}>
                     <LanguageSelector />
 
                     <button
@@ -187,8 +174,9 @@ const MainPage = () => {
                         style={{
                             background: 'var(--color-accent)',
                             color: 'var(--color-bg-primary)',
-                            padding: '0.8rem 1.5rem',
+                            padding: '0.7rem clamp(0.8rem, 3vw, 1.5rem)',
                             borderRadius: '50px',
+                            whiteSpace: 'nowrap',
                             fontWeight: 'bold',
                             display: 'flex',
                             alignItems: 'center',
@@ -197,14 +185,14 @@ const MainPage = () => {
                             cursor: 'pointer'
                         }}
                     >
-                        <Calendar size={18} />
-                        {t('Book Now', {
+                        <Calendar size={18} aria-hidden="true" />
+                        <span className="book-label">{t('Book Now', {
                             en: 'Book Now',
                             es: 'Reservar',
                             ru: 'Записаться',
                             ua: 'Записатися',
                             ca: 'Reservar'
-                        })}
+                        })}</span>
                     </button>
                 </div>
             </header>
@@ -227,13 +215,13 @@ const MainPage = () => {
                             {[
                                 {
                                     title: { en: 'Massage', es: 'Masajes', ru: 'Массаж', ua: 'Масаж', ca: 'Masatges' },
-                                    image: '/massage_service_preview_1771615209396.png',
+                                    image: `${import.meta.env.BASE_URL}img/photo-1544161515-4ab6ce6db874.jpg`,
                                     action: () => treatmentsRef.current?.scrollIntoView({ behavior: 'smooth' }),
                                     btnText: { en: 'Book Session', es: 'Reservar Sesión', ru: 'Записаться', ua: 'Записатися', ca: 'Reservar Sessió' }
                                 },
                                 {
                                     title: { en: 'Fohow Bioenergy', es: 'Bioenergía Fohow', ru: 'Fohow Биоэнергия', ua: 'Fohow Біоенергія', ca: 'Bioenergia Fohow' },
-                                    image: '/fohow_service_preview_1771615222147.png',
+                                    image: `${import.meta.env.BASE_URL}img/photo-1515377905703-c4788e51af15.jpg`,
                                     action: () => {
                                         const fohowService = servicesData.fohow?.items?.[0] || { id: 'fohow-bioenergy', name: { en: 'Bioenergy Massage' } };
                                         handleBook(fohowService);
@@ -242,7 +230,7 @@ const MainPage = () => {
                                 },
                                 {
                                     title: { en: 'Manicure', es: 'Manicura', ru: 'Маникюр', ua: 'Манікюр', ca: 'Manicura' },
-                                    image: '/manicure_service_preview_1771615233921.png',
+                                    image: `${import.meta.env.BASE_URL}img/photo-1610992015732-2449b76344bc.jpg`,
                                     action: () => {
                                         const manicureService = servicesData.manicure?.items?.[0] || { id: 'manicure-classic', name: { en: 'Classic Manicure' } };
                                         handleBook(manicureService);
@@ -339,7 +327,7 @@ const MainPage = () => {
                             flexDirection: 'column',
                             justifyContent: 'center',
                             alignItems: 'center',
-                            backgroundImage: 'linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&q=80&w=1200")',
+                            backgroundImage: `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(${import.meta.env.BASE_URL}img/photo-1441974231531-c6227db76b6e.jpg)`,
                             backgroundSize: 'cover',
                             backgroundPosition: 'center'
                         }}
@@ -348,7 +336,7 @@ const MainPage = () => {
                             <AnimatedText text={t('Harmonizing Mind, Body, and Soul')} />
                         </h2>
 
-                        <div style={{
+                        <div className="quick-links" style={{
                             display: 'grid',
                             gridTemplateColumns: 'repeat(3, 1fr)',
                             gap: '1rem',
@@ -369,6 +357,7 @@ const MainPage = () => {
                                     transition={{ delay: item.delay }}
                                     whileHover={{ scale: 1.05, background: 'var(--color-accent)', color: 'var(--color-bg-primary)' }}
                                     onClick={() => scrollToSection(item.key)}
+                                    className="quick-link"
                                     style={{
                                         gridColumn: i === 3 ? 'span 1.5' : i === 4 ? 'span 1.5' : 'auto',
                                         padding: '1.5rem',
@@ -479,7 +468,7 @@ const MainPage = () => {
                         }}
                     >
                         <h2 style={{ fontSize: '2.5rem', marginBottom: '1.5rem', color: 'var(--color-nature-green)' }}>
-                            Fohow Bioenergy Therapy
+                            {t({ en: 'Fohow Bioenergy Therapy', es: 'Terapia de bioenergía Fohow', ru: 'Биоэнергетическая терапия Fohow', ua: 'Біоенергетична терапія Fohow', ca: 'Teràpia de bioenergia Fohow', va: 'Teràpia de bioenergia Fohow' })}
                         </h2>
                         <p style={{
                             fontSize: '1.2rem',
@@ -594,7 +583,7 @@ const MainPage = () => {
                         }}>
                             <div style={{ width: '100%', height: '300px', borderRadius: '16px', overflow: 'hidden', border: '1px solid var(--color-accent)', position: 'relative' }}>
                                 <img
-                                    src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1200"
+                                    src={`${import.meta.env.BASE_URL}img/photo-1524661135-423995f22d0b.jpg`}
                                     alt="Map Location"
                                     style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.7)' }}
                                 />
@@ -639,10 +628,12 @@ const MainPage = () => {
                             <p style={{ textAlign: 'center', maxWidth: '400px', fontSize: '1.1rem' }}>
                                 {locations[activeLocation].address}
                             </p>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-accent)' }}>
-                                <Smartphone size={18} />
-                                <strong>{locations[activeLocation].phone}</strong>
-                            </div>
+                            {locations[activeLocation].phone && (
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-accent)' }}>
+                                    <Smartphone size={18} />
+                                    <strong>{locations[activeLocation].phone}</strong>
+                                </div>
+                            )}
                         </div>
                     </motion.section>
 
@@ -695,9 +686,11 @@ const MainPage = () => {
                 <div style={{ maxWidth: '600px', margin: '0 auto' }}>
                     <p style={{ fontSize: '1.1rem', marginBottom: '1rem' }}>{t('Harmonizing Mind, Body, and Soul')}</p>
                     <div style={{ display: 'flex', justifyContent: 'center', gap: '2rem', flexWrap: 'wrap' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                            <Phone size={20} /> {locations['Sitges'].phone}
-                        </div>
+                        {locations['Sitges'].phone && (
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                <Phone size={20} /> {locations['Sitges'].phone}
+                            </div>
+                        )}
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                             <MapPin size={20} /> Sitges • Murcia
                         </div>
@@ -708,7 +701,7 @@ const MainPage = () => {
             {/* Back to Top Button */}
             <AnimatePresence>
                 {!selectedService && (
-                    <motion.button
+                    <motion.button className="to-top" aria-label="↑"
                         initial={{ opacity: 0, scale: 0.5 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.5 }}
