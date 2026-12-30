@@ -109,12 +109,12 @@ const MainPage = () => {
 
     const locations = {
         Sitges: {
-            address: 'Sitges Center - Carrer de Sant Gaudenci',
+            address: 'Sitges',
             phone: '',  // the number to come from the owner (audit 18.12.2026); an empty phone is not shown
             map: ''
         },
         Murcia: {
-            address: 'Murcia Center - Calle Mayor',
+            address: 'Murcia',
             phone: '',
             map: ''
         },
